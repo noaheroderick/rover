@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", system-ui, sans-serif;
+  color: #eef4f1;
+  background: #11181e;
+  --edge: #34454c;
+  --muted: #adbdc0;
+  --lime: #caff83;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+main { max-width: 710px; margin: 0 auto; padding: clamp(24px, 6vw, 72px) 20px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.05em; }
+p { margin: 0; color: var(--muted); }
+button { color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #8eeaff; outline-offset: 4px; }
+button:disabled { opacity: 0.50; cursor: default; }
+.primary { background: var(--lime); color: #15220d; border: 0; border-radius: 10px; padding: 11px 16px; }
+.console { overflow: hidden; background: #1c272d; border: 1px solid var(--edge); border-radius: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 25px; padding: 26px 18px; }
+.settings { width: min(100%, 200px); display: grid; grid-template-columns: 1fr auto; gap: 9px; font-weight: 600; }
+output { color: var(--lime); font-variant-numeric: tabular-nums; }
+input { width: 100%; margin: 0; accent-color: var(--lime); grid-column: span 2; }
+.range-labels { display: flex; justify-content: space-between; grid-column: span 2; font-size: 0.78rem; color: var(--muted); }
+.pad { display: grid; grid-template: repeat(3, 63px) / repeat(3, 73px); gap: 8px; user-select: none; }
+.pad button { touch-action: none; border: 1px solid var(--edge); border-radius: 11px; }
+.direction { background: #263942; font-size: 1.45rem; line-height: 1.1; }
+.direction small { display: block; margin-top: 2px; font-size: 0.75rem; color: inherit; }
+.direction.active { background: var(--lime); color: #15220d; }
+.forward { grid-area: 1 / 2; } .left { grid-area: 2 / 1; }
+.right { grid-area: 2 / 3; } .reverse { grid-area: 3 / 2; }
+#stop { grid-area: 2 / 2; background: #582e36; color: #ffdbd6; }
+footer { border-top: 1px solid var(--edge); display: flex; gap: 8px 20px; justify-content: space-between; flex-wrap: wrap; padding: 13px 18px; font-size: 0.84rem; }
+#status { color: #eef4f1; font-weight: 650; }
