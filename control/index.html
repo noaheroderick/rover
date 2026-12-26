@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi 3 Rover · Drive</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/drive.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Pi 3 Rover</h1>
+        <p>Hold a direction to move. Release to stop.</p>
+      </div>
+      <button id="connect" class="primary">Connect</button>
+    </header>
+
+    <section class="console" aria-label="Drive controls">
+      <div class="controls">
+        <div class="settings">
+          <label for="speed">Motor power</label>
+          <output id="power" for="speed">40%</output>
+          <input id="speed" type="range" min="20" max="65" value="40" step="5">
+          <div class="range-labels"><span>20%</span><span>65%</span></div>
+        </div>
+        <div class="pad" aria-label="Direction pad">
+          <button class="direction forward" data-move="forward" aria-label="Forward" disabled>↑<small>W</small></button>
+          <button class="direction left" data-move="left" aria-label="Turn left" disabled>←<small>A</small></button>
+          <button id="stop" aria-keyshortcuts="Space Escape" disabled>Stop</button>
+          <button class="direction right" data-move="right" aria-label="Turn right" disabled>→<small>D</small></button>
+          <button class="direction reverse" data-move="reverse" aria-label="Reverse" disabled>↓<small>S</small></button>
+        </div>
+      </div>
+      <footer>
+        <p id="status" role="status">Disconnected</p>
+        <p>WASD or arrow keys · Space to stop</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
